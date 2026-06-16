@@ -1,0 +1,78 @@
+@model MJClassRegistration.Models.GSUClass
+
+<h2>@ViewBag.Action Class</h2>
+
+<form asp-action="@ViewBag.Action">
+
+<input type="hidden" asp-for="CourseId" />
+
+<div asp-validation-summary="All"
+     class="text-danger">
+</div>
+
+<div class="mb-3">
+
+<label asp-for="Name"></label>
+
+<input asp-for="Name"
+       class="form-control" />
+
+</div>
+
+<div class="mb-3">
+
+<label asp-for="Number"></label>
+
+<input asp-for="Number"
+       class="form-control" />
+
+</div>
+
+<div class="mb-3">
+
+<label asp-for="Department"></label>
+
+<select asp-for="Department"
+        class="form-control">
+
+<option value="">
+Select Department
+</option>
+
+<option>Computer Science</option>
+<option>Health Informatica</option>
+<option>Math</option>
+<option>Chemistry</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label asp-for="Credit"></label>
+
+<input asp-for="Credit"
+       class="form-control" />
+
+</div>
+
+<div class="mb-3">
+
+<label asp-for="Capacity"></label>
+
+<input asp-for="Capacity"
+       class="form-control" />
+
+</div>
+
+<button class="btn btn-success">
+    Save
+</button>
+
+<a asp-action="Index"
+   class="btn btn-secondary">
+    Cancel
+</a>
+
+</form>

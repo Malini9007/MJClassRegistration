@@ -1,0 +1,56 @@
+﻿@model IEnumerable<MJClassRegistration.Models.GSUClass>
+
+<h2>Class Registration</h2>
+
+<p>
+    <a asp-action="Add"
+       class="btn btn-primary">
+        Add New Class
+    </a>
+</p>
+
+<table class="table table-striped table-bordered">
+
+<thead>
+<tr>
+    <th>Class Name</th>
+    <th>Class Number</th>
+    <th>Department</th>
+    <th>Credit</th>
+    <th>Capacity</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+@foreach(var item in Model)
+{
+<tr>
+    <td>@item.Name</td>
+    <td>@item.Number</td>
+    <td>@item.Department</td>
+    <td>@item.Credit</td>
+    <td>@item.Capacity</td>
+
+    <td>
+
+        <a asp-action="Edit"
+           asp-route-id="@item.CourseId">
+            Edit
+        </a>
+
+        |
+
+        <a asp-action="Delete"
+           asp-route-id="@item.CourseId">
+            Delete
+        </a>
+
+    </td>
+</tr>
+}
+
+</tbody>
+
+</table>
